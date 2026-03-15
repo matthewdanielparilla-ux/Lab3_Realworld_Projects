@@ -1,0 +1,18 @@
+SEED_NUM = 0
+FAVORITE_ARTIST = "METALLICA"
+
+CONTROL_NUM = max(1, SEED_NUM)
+
+power = CONTROL_NUM * len(FAVORITE_ARTIST)
+
+def signal_shutdown(power, count=0):
+    print("Signal Strength:", power)
+
+    if power <= 0:
+        return count
+
+    return signal_shutdown(power-1, count+1)
+
+total_calls = signal_shutdown(power)
+
+print("Total Recursive Calls:", total_calls)
